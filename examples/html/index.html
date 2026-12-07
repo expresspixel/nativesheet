@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <title>NativeSheet: plain HTML</title>
   <!-- From a CDN once published: <script src="https://unpkg.com/@nativesheet/element"></script> -->
-  <script src="../../packages/element/dist/nativesheet.umd.js"></script>
+  <script src="./nativesheet.umd.js"></script>
+  <!-- If this file can't find the bundle, open standalone.html instead (bundle inlined). -->
   <style>body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; }</style>
 </head>
 <body>
@@ -40,6 +41,7 @@
   <h2>3. 100,000 rows</h2>
   <div id="big"></div>
   <script>
+    if (!window.NativeSheet) document.body.insertAdjacentHTML('afterbegin', '<p style="color:#cf222e"><b>nativesheet.umd.js was not found next to this page.</b> Open standalone.html instead, or run <code>pnpm build</code>.</p>')
     const rows = Array.from({ length: 100000 }, (_, i) => [i + 1, 'Row ' + (i + 1), Math.round(Math.random() * 1000), '=C' + (i + 1) + '*2'])
     NativeSheet.createSheet('#big', { data: rows, height: 300, columns: [{ title: 'ID', type: 'numeric' }, { title: 'Name' }, { title: 'Value', type: 'numeric' }, { title: 'Double', type: 'numeric' }] })
     document.getElementById('budget').addEventListener('change', (e) => console.log('changed', e.detail))

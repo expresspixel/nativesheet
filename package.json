@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "build": "pnpm --filter @nativesheet/element build",
+    "build": "pnpm --filter @nativesheet/element build && node scripts/examples.js",
     "test": "vitest run",
     "docs:dev": "vitepress dev docs",
     "docs:build": "pnpm build && vitepress build docs"
