@@ -34,7 +34,7 @@ import { NativeSheet } from '@nativesheet/react'
 
 ## How it's built
 
-Small on purpose: about 1,000 lines of our own JavaScript, with the heavy lifting done by MIT/Apache-2.0 libraries.
+Small on purpose: about 1,400 lines of our own JavaScript (comments included), with the heavy lifting done by MIT/Apache-2.0 libraries.
 
 - **[TanStack Table](https://tanstack.com/table)** (MIT): sorting and filtering
 - **[TanStack Virtual](https://tanstack.com/virtual)** (MIT): row and column virtualization
