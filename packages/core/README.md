@@ -1,9 +1,9 @@
 # @nativesheet/core
 
-The framework-free engine of [NativeSheet](https://github.com/nativesheet/nativesheet): a fast spreadsheet datagrid
+The framework-free engine of [NativeSheet](https://github.com/expresspixel/nativesheet): a fast spreadsheet datagrid
 with Excel formulas, undo/redo, clipboard, validation and saving.
 
-![NativeSheet](https://raw.githubusercontent.com/nativesheet/nativesheet/main/docs/public/screenshot.png)
+![NativeSheet](https://raw.githubusercontent.com/expresspixel/nativesheet/main/docs/public/screenshot.png)
 
 ```sh
 npm install @nativesheet/core

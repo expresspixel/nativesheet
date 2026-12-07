@@ -14,7 +14,7 @@ Add the script, then put a `<native-sheet>` tag on the page with your data as JS
 Values that start with `=` are formulas.
 
 ```html
-<script src="https://unpkg.com/@nativesheet/element"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nativesheet/element@0"></script>
 
 <native-sheet>
   <script type="application/json">
@@ -34,6 +34,8 @@ Values that start with `=` are formulas.
   </script>
 </native-sheet>
 ```
+
+jsDelivr is the main CDN; unpkg works too: `https://unpkg.com/@nativesheet/element@0`. `@0` keeps you on the latest 0.x release; pin an exact version such as `@0.1.0` for production.
 
 No build step. Other ways to pass data:
 

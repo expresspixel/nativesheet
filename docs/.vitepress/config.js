@@ -33,7 +33,7 @@ export default defineConfig({
       },
       { text: 'Reference', items: [{ text: 'API', link: '/api' }] },
     ],
-    socialLinks: [],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/expresspixel/nativesheet' }],
     footer: { message: 'Released under the MIT License.' },
   },
 })

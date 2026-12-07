@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
 <body>
 <header>
   <a class="logo" href="#top">NativeSheet <span>datagrid</span></a>
-  <nav><a href="#embed">Embed</a><a href="#saving">Saving</a><a href="#vue">Vue</a><a href="#react">React</a><a href="#api">API</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="https://github.com/expresspixel/nativesheet">GitHub</a><a href="#embed">Embed</a><a href="#saving">Saving</a><a href="#vue">Vue</a><a href="#react">React</a><a href="#api">API</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <main id="top">
@@ -113,7 +113,8 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
   <ol class="steps">
     <li><b>Add the script</b>
       <p>Put this once on your page, in the <code>head</code> or before the closing <code>body</code> tag.</p>
-<pre><code>&lt;script src="https://unpkg.com/@nativesheet/element"&gt;&lt;/script&gt;</code></pre>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@nativesheet/element@0"&gt;&lt;/script&gt;</code></pre>
+      <p>Served by jsDelivr. Prefer unpkg? Use <code>https://unpkg.com/@nativesheet/element@0</code>. For production, pin an exact version like <code>@0.1.0</code>.</p>
     </li>
     <li><b>Add a sheet with your data as JSON</b>
       <p>Put the tag where you want the grid. Values starting with <code>=</code> are formulas.</p>
@@ -287,7 +288,7 @@ grid.use(negativeRed)</code></pre>
   <p>Current Chrome, Edge, Firefox and Safari, on desktop and mobile.</p>
 </main>
 
-<footer>NativeSheet is open source under the MIT License.</footer>
+<footer>NativeSheet is open source under the MIT License. <a href="https://github.com/expresspixel/nativesheet">GitHub</a></footer>
 
 <script>(function(ve,De){typeof exports=="object"&&typeof module<"u"?De(exports):typeof define=="function"&&define.amd?define(["exports"],De):(ve=typeof globalThis<"u"?globalThis:ve||self,De(ve.NativeSheet={}))})(this,(function(ve){"use strict";var Yv=Object.defineProperty;var Xv=(ve,De,Ge)=>De in ve?Yv(ve,De,{enumerable:!0,configurable:!0,writable:!0,value:Ge}):ve[De]=Ge;var gi=(ve,De,Ge)=>Xv(ve,typeof De!="symbol"?De+"":De,Ge);var cs;function De(e,t){return typeof e=="function"?e(t):e}function Ge(e,t){return n=>{t.setState(r=>({...r,[e]:De(n,r[e])}))}}function or(e){return e instanceof Function}function Mu(e){return Array.isArray(e)&&e.every(t=>typeof t=="number")}function Tu(e,t){const n=[],r=i=>{i.forEach(a=>{n.push(a);const s=t(a);s!=null&&s.length&&r(s)})};return r(e),n}function oe(e,t,n){let r=[],i;return a=>{let s;n.key&&n.debug&&(s=Date.now());const d=e(a);if(!(d.length!==r.length||d.some((o,l)=>r[l]!==o)))return i;r=d;let c;if(n.key&&n.debug&&(c=Date.now()),i=t(...d),n==null||n.onChange==null||n.onChange(i),n.key&&n.debug&&n!=null&&n.debug()){const o=Math.round((Date.now()-s)*100)/100,l=Math.round((Date.now()-c)*100)/100,u=l/16,f=(E,g)=>{for(E=String(E);E.length<g;)E=" "+E;return E};console.info(`%c⏱ ${f(l,5)} /${f(o,5)} ms`,`
             font-size: .6rem;

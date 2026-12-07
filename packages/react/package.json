@@ -13,12 +13,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nativesheet/nativesheet.git",
+    "url": "git+https://github.com/expresspixel/nativesheet.git",
     "directory": "packages/react"
   },
-  "homepage": "https://github.com/nativesheet/nativesheet#readme",
+  "homepage": "https://github.com/expresspixel/nativesheet#readme",
   "bugs": {
-    "url": "https://github.com/nativesheet/nativesheet/issues"
+    "url": "https://github.com/expresspixel/nativesheet/issues"
   },
   "type": "module",
   "main": "./src/index.js",

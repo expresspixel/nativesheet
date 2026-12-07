@@ -26,6 +26,6 @@
   "packageManager": "pnpm@10.28.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nativesheet/nativesheet.git"
+    "url": "git+https://github.com/expresspixel/nativesheet.git"
   }
 }

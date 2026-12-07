@@ -1,8 +1,8 @@
 # @nativesheet/vue
 
-Vue 3 component for [NativeSheet](https://github.com/nativesheet/nativesheet), a spreadsheet datagrid with Excel formulas.
+Vue 3 component for [NativeSheet](https://github.com/expresspixel/nativesheet), a spreadsheet datagrid with Excel formulas.
 
-![NativeSheet](https://raw.githubusercontent.com/nativesheet/nativesheet/main/docs/public/screenshot.png)
+![NativeSheet](https://raw.githubusercontent.com/expresspixel/nativesheet/main/docs/public/screenshot.png)
 
 ```sh
 npm install @nativesheet/vue
@@ -27,4 +27,4 @@ const sheet = ref()
 - Events: `@change`, `@select`, `@ready`, `@saved`, `@save-error`. Save your own way with `:on-save`.
 - The template ref exposes `grid` and `save()`. In Nuxt, wrap it in `<ClientOnly>`.
 
-Full docs: [github.com/nativesheet/nativesheet](https://github.com/nativesheet/nativesheet). MIT licensed.
+Full docs: [github.com/expresspixel/nativesheet](https://github.com/expresspixel/nativesheet). MIT licensed.

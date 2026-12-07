@@ -1,8 +1,8 @@
 # @nativesheet/react
 
-React component for [NativeSheet](https://github.com/nativesheet/nativesheet), a spreadsheet datagrid with Excel formulas.
+React component for [NativeSheet](https://github.com/expresspixel/nativesheet), a spreadsheet datagrid with Excel formulas.
 
-![NativeSheet](https://raw.githubusercontent.com/nativesheet/nativesheet/main/docs/public/screenshot.png)
+![NativeSheet](https://raw.githubusercontent.com/expresspixel/nativesheet/main/docs/public/screenshot.png)
 
 ```sh
 npm install @nativesheet/react
@@ -29,4 +29,4 @@ export default function Budget() {
 - Keep `data` stable (`useState`/`useMemo`): the grid edits it in place, and a new array reloads the grid.
 - React 17, 18 and 19. In Next.js, use it in a client component.
 
-Full docs: [github.com/nativesheet/nativesheet](https://github.com/nativesheet/nativesheet). MIT licensed.
+Full docs: [github.com/expresspixel/nativesheet](https://github.com/expresspixel/nativesheet). MIT licensed.
