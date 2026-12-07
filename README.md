@@ -50,7 +50,8 @@ packages/element/    <native-sheet> + Vite build for the CDN bundle
 packages/react/      React wrapper
 packages/vue/        Vue wrapper
 docs/                VitePress docs with live demos
-examples/html/       plain HTML example (open after `pnpm build`)
+examples/html/       plain HTML example (open index.html or standalone.html)
+site/                landing page with a live demo (site/standalone.html is one file)
 tests/               Vitest
 ```
 

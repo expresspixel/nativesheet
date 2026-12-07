@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NativeSheet datagrid</title>
+<meta name="claude:search" content="Landing page for NativeSheet, an open-source spreadsheet datagrid for web pages. Visitors edit a live example sheet with Excel-style formulas, then read how to embed it with a CDN script tag and JSON, or use it from Vue, React and plain JavaScript. A simple centered single-column page with code samples and copy buttons." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&display=swap" />
+<style>
+/* VOICE: plain, friendly product page, like a well-made open-source readme
+   IDEA: a ledger page: the product itself sits where a video would
+   PICTURE: the live sheet with a formula bar, large, right under the title
+   COLOUR and TYPE: white, ink, one green accent from spreadsheet gridlines; Crimson Pro + system sans for UI
+   LAYOUT: one centred 680px column, wider for the sheet, numbered embed steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121412);--ink:light-dark(#22262a,#e6e9e7);--mute:light-dark(#5d656c,#a3aba6);--line:light-dark(#e3e6e8,#2a2f2c);--accent:light-dark(#137a4b,#4cc38a);--code:light-dark(#f5f7f6,#1b1f1c);--pill:light-dark(#137a4b,#1f6f49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Crimson Pro",Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px max(5vw,16px);flex-wrap:wrap;gap:8px}
+.logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--accent);font:700 22px/1 system-ui,sans-serif;letter-spacing:-.02em}
+.logo span{background:var(--pill);color:#fff;font:500 13px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:0}
+nav{display:flex;gap:18px;font:500 13px/1 system-ui,sans-serif}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:0 16px 64px}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;text-align:center;margin:12px 0 20px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:56px 0 12px}
+h3{font-size:20px;margin:28px 0 6px}
+.cta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cta a{font-size:16px;padding:6px 14px;border:1px solid currentColor;border-radius:3px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.cta a:first-child{color:#c0392b}
+.lead{margin:0 0 24px}
+.demo{width:min(960px,calc(100vw - 32px));margin:0 0 8px 50%;transform:translateX(-50%);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 40px -18px rgba(0,0,0,.35);background:var(--bg);overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid var(--line);font:14px/1 system-ui,sans-serif;flex-wrap:wrap}
+.bar output{font-weight:600;min-width:52px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;text-align:center}
+.bar input{flex:1 1 220px;font:15px ui-monospace,SFMono-Regular,Menlo,monospace;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.bar button,.copy{font:500 13px system-ui,sans-serif;padding:7px 12px;border:1px solid var(--line);border-radius:4px;background:var(--code);color:var(--ink);cursor:pointer}
+.bar button:hover,.copy:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sheet .ns-root{border:0;border-radius:0}
+.note{font:13px/1.4 system-ui,sans-serif;color:var(--mute);text-align:center;margin:0 0 8px}
+ul{padding-left:22px}li{margin:4px 0}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps>li{counter-increment:s;margin:22px 0}
+.steps>li>b:first-child::before{content:counter(s) ". "}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:10px 0;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre .copy{position:absolute;top:8px;right:8px;padding:4px 9px;font-size:12px}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre code{font-size:inherit;overflow-wrap:normal}
+p code,li code,td code{background:var(--code);padding:1px 5px;border-radius:3px}
+.tags{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.4 system-ui,sans-serif;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font:14px system-ui,sans-serif;color:var(--mute)}
+#sheet{--ns-bg:var(--bg);--ns-color:var(--ink);--ns-grid:var(--line);--ns-accent:var(--accent);--ns-head-bg:light-dark(#f6f8f7,#191c1a);--ns-head-color:var(--mute);--ns-head-hl:light-dark(#dcefe4,#1d3a2b);--ns-sel:light-dark(#e8f5ee,#173022);--ns-invalid:light-dark(#ffebe9,#3d1d1d)}
+@media(max-width:600px){body{font-size:17px}h2{font-size:24px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">NativeSheet <span>datagrid</span></a>
+  <nav><a href="#embed">Embed</a><a href="#vue">Vue</a><a href="#react">React</a><a href="#api">API</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<main id="top">
+  <h1>A tiny spreadsheet you can drop into any web page</h1>
+  <div class="cta"><a href="#embed">get started</a><a href="#demo">try the sheet</a></div>
+  <p class="lead">NativeSheet is a fast, open-source datagrid that feels like Excel: click a cell and type, use formulas, copy and paste with your spreadsheet app. Add it with one script tag and a bit of JSON, or use it from Vue and React.</p>
+
+  <section id="demo" class="demo" aria-label="Live example sheet">
+    <div class="bar">
+      <output id="addr">A1</output>
+      <input id="fx" aria-label="Cell contents" placeholder="Select a cell" />
+      <button id="undo" type="button">Undo</button>
+      <button id="redo" type="button">Redo</button>
+    </div>
+    <div id="sheet"></div>
+  </section>
+  <p class="note">Sample data. Edit anything: change a quantity and watch the totals update. Try typing <code>=AVERAGE(C1:C5)</code> in an empty cell.</p>
+
+  <h3>It might be useful for you if:</h3>
+  <ul>
+    <li>You need people to edit a table, not just look at it</li>
+    <li>Your users already think in spreadsheets and formulas</li>
+    <li>You have thousands of rows and a plain table is too slow</li>
+    <li>You want one grid that works in plain HTML, Vue and React</li>
+    <li>...and you want it free, with no license key</li>
+  </ul>
+  <h3>If so, here's what you get:</h3>
+  <ul>
+    <li>About 400 Excel functions: <code>SUM</code>, <code>IF</code>, <code>VLOOKUP</code>, <code>PMT</code> and friends, recalculated as you type.</li>
+    <li>Number, currency, checkbox, dropdown and date cells, with validation.</li>
+    <li>Keyboard navigation, drag to select, undo and redo, copy and paste with Excel and Google Sheets.</li>
+    <li>Sorting, filtering and resizable columns.</li>
+    <li>Only the visible cells are drawn, so 100,000 rows scroll smoothly.</li>
+    <li>A small plugin API, so you can add your own features without forking.</li>
+  </ul>
+  <p>MIT licensed. Built on TanStack Table, TanStack Virtual, fast-formula-parser and Formula.js.</p>
+
+  <h2 id="embed">Embed it with a CDN in 3 steps</h2>
+  <p>No build tools and no sign-up. Here's how:</p>
+  <ol class="steps">
+    <li><b>Add the script</b>
+      <p>Put this once on your page, in the <code>head</code> or before the closing <code>body</code> tag.</p>
+<pre><code>&lt;script src="https://unpkg.com/@nativesheet/element"&gt;&lt;/script&gt;</code></pre>
+    </li>
+    <li><b>Add a sheet with your data as JSON</b>
+      <p>Put the tag where you want the grid. Values starting with <code>=</code> are formulas.</p>
+<pre><code>&lt;native-sheet&gt;
+  &lt;script type="application/json"&gt;
+    {
+      "columns": [
+        { "title": "Item" },
+        { "title": "Qty", "type": "numeric" },
+        { "title": "Price", "type": "numeric" },
+        { "title": "Total", "type": "numeric" }
+      ],
+      "data": [
+        ["Apples", 3, 0.5, "=B1*C1"],
+        ["Pears", 2, 0.75, "=B2*C2"],
+        ["Total", "", "", "=SUM(D1:D2)"]
+      ]
+    }
+  &lt;/script&gt;
+&lt;/native-sheet&gt;</code></pre>
+    </li>
+    <li><b>Get the edits back</b>
+      <p>The grid edits your data in place. Listen for changes, or read it when you save.</p>
+<pre><code>&lt;script&gt;
+  const sheet = document.querySelector('native-sheet')
+  sheet.addEventListener('change', (e) =&gt; console.log(e.detail.changes))
+  // later: fetch('/save', { method: 'POST', body: JSON.stringify(sheet.data) })
+&lt;/script&gt;</code></pre>
+    </li>
+  </ol>
+
+  <h3>Data in attributes</h3>
+  <p><code>data</code> and <code>columns</code> take JSON too. Objects use their keys as column names.</p>
+<pre><code>&lt;native-sheet data='[{"name": "Ada", "age": 36}, {"name": "Linus", "age": 54}]'&gt;&lt;/native-sheet&gt;</code></pre>
+
+  <h3>Load JSON from a URL</h3>
+<pre><code>&lt;native-sheet src="/api/products.json" height="400"&gt;&lt;/native-sheet&gt;</code></pre>
+
+  <h3>Options as attributes</h3>
+  <p>Any option works as an attribute. A bare attribute means <code>true</code>.</p>
+<pre><code>&lt;native-sheet height="300" read-only row-headers="false" formulas="false"&gt;...&lt;/native-sheet&gt;</code></pre>
+
+  <h3>Column types</h3>
+<pre><code>"columns": [
+  { "title": "Name", "validator": "required" },
+  { "title": "Email", "validator": "email" },
+  { "title": "Price", "type": "numeric", "format": { "style": "currency", "currency": "USD" } },
+  { "title": "In stock", "type": "checkbox" },
+  { "title": "Size", "type": "dropdown", "source": ["S", "M", "L"] },
+  { "title": "Shipped", "type": "date", "readOnly": true }
+]</code></pre>
+
+  <h2 id="vue">Vue</h2>
+<pre><code>npm install @nativesheet/vue</code></pre>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import { NativeSheet } from '@nativesheet/vue'
+
+const rows = ref([['Rent', 1200], ['Food', 450], ['Total', '=SUM(B1:B2)']])
+const columns = [{ title: 'Expense' }, { title: 'Amount', type: 'numeric' }]
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;NativeSheet :data="rows" :columns="columns" :height="300" @change="(changes) =&gt; save(changes)" /&gt;
+&lt;/template&gt;</code></pre>
+  <p>Every option is a prop or attribute (<code>row-headers="false"</code>, <code>read-only</code>). Events: <code>@change</code>, <code>@select</code>, <code>@ready</code>. In Nuxt, wrap it in <code>&lt;ClientOnly&gt;</code>.</p>
+
+  <h2 id="react">React</h2>
+<pre><code>npm install @nativesheet/react</code></pre>
+<pre><code>import { useRef, useState } from 'react'
+import { NativeSheet } from '@nativesheet/react'
+
+export default function Budget() {
+  const [rows] = useState([['Rent', 1200], ['Food', 450], ['Total', '=SUM(B1:B2)']])
+  const grid = useRef(null)
+  return (
+    &lt;&gt;
+      &lt;NativeSheet ref={grid} data={rows} height={300} onChange={(changes) =&gt; save(changes)} /&gt;
+      &lt;button onClick={() =&gt; grid.current.undo()}&gt;Undo&lt;/button&gt;
+    &lt;/&gt;
+  )
+}</code></pre>
+  <p>Works with React 17, 18 and 19 and Next.js client components. Keep <code>data</code> stable with <code>useState</code> or <code>useMemo</code>; passing a new array reloads the grid.</p>
+
+  <h2 id="js">Plain JavaScript, Svelte, Angular...</h2>
+<pre><code>npm install @nativesheet/core</code></pre>
+<pre><code>import { createSheet } from '@nativesheet/core'
+
+const grid = createSheet('#grid', { data: [[1, 2, '=A1+B1']], height: 300 })
+grid.on('change', (changes) =&gt; console.log(changes))</code></pre>
+  <p>Using the CDN script instead? The same function is on <code>window.NativeSheet.createSheet</code>.</p>
+
+  <h2 id="api">JS API</h2>
+  <p>Get the grid with <code>sheet.grid</code> (HTML), a <code>ref</code> (React, Vue) or the return value of <code>createSheet</code>.</p>
+  <table class="stack">
+    <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>getValue(row, col)</code></td><td>Computed value, e.g. a formula's result</td></tr>
+      <tr><td><code>setCell(row, col, value)</code></td><td>Write a cell (rows and columns start at 0)</td></tr>
+      <tr><td><code>update({ data, height })</code></td><td>Change data or options</td></tr>
+      <tr><td><code>sort(col, 'asc')</code></td><td>Sort; <code>'desc'</code> or <code>null</code> to clear</td></tr>
+      <tr><td><code>search('text')</code></td><td>Show only matching rows</td></tr>
+      <tr><td><code>undo()</code>, <code>redo()</code></td><td>Undo and redo edits</td></tr>
+      <tr><td><code>evaluate('=SUM(A1:A9)')</code></td><td>Run a formula without a cell</td></tr>
+      <tr><td><code>on('change', fn)</code></td><td>Listen to events; returns an unsubscribe function</td></tr>
+    </tbody>
+  </table>
+<pre><code>// A plugin is a function. This one paints negative numbers red.
+const negativeRed = (grid) =&gt;
+  grid.on('cell', (el, { value }) =&gt; { if (value &lt; 0) el.style.color = 'red' })
+
+grid.use(negativeRed)</code></pre>
+
+  <h2 id="faq">Some questions you might have</h2>
+  <h3>Is it free?</h3>
+  <p>Yes. NativeSheet is MIT licensed, and so is everything it depends on (or Apache-2.0). Use it in commercial projects, no key needed.</p>
+  <h3>How big is it?</h3>
+  <p>The CDN bundle is about 146 KB gzipped, most of it the formula engine. If you don't need formulas, <code>@nativesheet/core/lite</code> is much smaller.</p>
+  <h3>Does it work with Excel?</h3>
+  <p>Copy and paste work both ways with Excel, Google Sheets and Numbers. Formulas use the same syntax as Excel.</p>
+  <h3>Which browsers?</h3>
+  <p>Current Chrome, Edge, Firefox and Safari, on desktop and mobile.</p>
+</main>
+
+<footer>NativeSheet is open source under the MIT License.</footer>
+
+<script src="./nativesheet.umd.js"></script>
+<script>
+{
+  const NS = window.NativeSheet
+  const box = document.getElementById('sheet')
+  if (!NS) {
+    box.innerHTML = '<p style="padding:24px;font:15px system-ui">The grid script did not load. Open <b>standalone.html</b> instead.</p>'
+  } else {
+    const money = { style: 'currency', currency: 'USD' }
+    const grid = NS.createSheet(box, {
+      height: 'auto',
+      minRows: 9,
+      columns: [
+        { title: 'Item', width: 170 },
+        { title: 'Category', type: 'dropdown', source: ['Hardware', 'Software', 'Services'], width: 120 },
+        { title: 'Qty', type: 'numeric', width: 70 },
+        { title: 'Unit price', type: 'numeric', format: money, locale: 'en-US' },
+        { title: 'Total', type: 'numeric', format: money, locale: 'en-US', readOnly: true },
+        { title: 'Paid', type: 'checkbox', width: 70 },
+        { title: 'Notes', width: 250 },
+      ],
+      data: [
+        ['Laptop', 'Hardware', 4, 1299, '=C1*D1', true, 'For the new hires'],
+        ['Monitor', 'Hardware', 6, 329, '=C2*D2', true, ''],
+        ['Design software', 'Software', 4, 54.99, '=C3*D3', false, 'Monthly seats'],
+        ['Cloud hosting', 'Services', 1, 240, '=C4*D4', false, ''],
+        ['Setup and training', 'Services', 1, 650, '=C5*D5', false, 'One day on site'],
+        ['', '', '', '', '', '', ''],
+        ['Subtotal', '', '=SUM(C1:C5)', '', '=SUM(E1:E5)', '', ''],
+        ['Tax 8%', '', '', '', '=ROUND(E7*0.08, 2)', '', ''],
+        ['Total', '', '', '', '=E7+E8', '', '=IF(E9>10000, "Needs approval", "Within budget")'],
+      ],
+    })
+    const addr = document.getElementById('addr')
+    const fx = document.getElementById('fx')
+    const show = () => {
+      const s = grid.sel
+      if (!s) return
+      const row = grid.toPhysicalRow(s.r)
+      const v = grid.getSourceValue(row, s.c)
+      addr.textContent = NS.colName(s.c) + (row + 1)
+      fx.value = v == null ? '' : String(v)
+    }
+    grid.on('select', show)
+    grid.on('change', show)
+    fx.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !grid.sel) return
+      grid.setCell(grid.toPhysicalRow(grid.sel.r), grid.sel.c, fx.value, 'edit')
+      grid.focus()
+    })
+    document.getElementById('undo').onclick = () => (grid.undo(), grid.focus())
+    document.getElementById('redo').onclick = () => (grid.redo(), grid.focus())
+    grid.select(0, box.clientWidth > 700 ? 4 : 0)
+  }
+
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button')
+    b.className = 'copy'
+    b.type = 'button'
+    b.textContent = 'Copy'
+    b.onclick = () =>
+      navigator.clipboard.writeText(pre.querySelector('code').textContent).then(
+        () => ((b.textContent = 'Copied'), setTimeout(() => (b.textContent = 'Copy'), 1500)),
+        () => (b.textContent = 'Select and copy'),
+      )
+    pre.append(b)
+  }
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

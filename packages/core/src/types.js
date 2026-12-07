@@ -25,7 +25,7 @@ export const types = {
     className: 'ns-check',
     toggle: true,
     parse: (v) => v === true || v === 'true' || v === 1 || v === '1',
-    format: (v) => (v ? '☑' : '☐'),
+    format: (v) => (v === '' || v == null ? '' : v ? '\u2611' : '\u2610'),
   },
   dropdown: { editor: 'select', className: 'ns-drop' },
   date: { editor: 'date' },
