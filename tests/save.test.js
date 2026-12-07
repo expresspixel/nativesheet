@@ -60,18 +60,6 @@ describe('save', () => {
     expect(onSave).toHaveBeenCalledWith({ data: [{ a: 3 }], changes: [{ row: 0, col: 0, key: 'a', old: 1, value: 3 }] }, g)
   })
 
-  it('persists to localStorage and restores', async () => {
-    vi.useFakeTimers()
-    localStorage.clear()
-    const g = mount({ data: [[1, '=A1*2']], persist: 'demo' })
-    g.setCell(0, 0, 10, 'edit')
-    await vi.advanceTimersByTimeAsync(400)
-    const again = mount({ data: [[1, '=A1*2']], persist: 'demo' })
-    expect(again.getValue(0, 1)).toBe(20)
-    again.clearPersisted()
-    expect(localStorage.getItem('nativesheet:demo')).toBe(null)
-  })
-
   it('works from HTML attributes', async () => {
     const fetch = vi.fn(async () => new Response(''))
     vi.stubGlobal('fetch', fetch)

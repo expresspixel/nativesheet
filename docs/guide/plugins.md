@@ -8,7 +8,7 @@ Everything beyond the basic grid is a plugin. Five are built in and switched on 
 | history | `history: true \| { limit: 100 }` | Undo/redo, `grid.undo()`, `grid.redo()` |
 | clipboard | `clipboard: true` | Copy, cut, paste, `grid.paste(text)` |
 | validation | `validation: true \| { mode: 'mark' \| 'reject' }` | Invalid cell highlighting, `grid.validate()` |
-| save | `saveUrl`, `onSave`, `persist`... | [Saving](./saving), `grid.save()` |
+| save | `saveUrl`, `saveMode`, `onSave`... | [Saving](./saving), `grid.save()` |
 
 Turn one off with `false`, e.g. `{ formulas: false }`.
 

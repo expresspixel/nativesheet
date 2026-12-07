@@ -54,15 +54,6 @@ For big sheets send only the edits with `save-send="changes"` (rows added or rem
 In manual mode nothing is sent until `save()` is called or the user presses Ctrl+S / Cmd+S
 (Ctrl+S works in auto mode too). Leaving the page with unsaved edits sends them and asks the browser to confirm.
 
-## Keep it in the browser
-
-```html
-<native-sheet persist="my-budget">...</native-sheet>
-```
-
-The sheet is stored in `localStorage` under that name and restored on the next visit. `grid.clearPersisted()` forgets it.
-`persist` can be combined with `save-url`.
-
 ## Your own save function
 
 ::: code-group
@@ -94,8 +85,7 @@ createSheet('#grid', { data, onSave: ({ data }) => fetch('/sheet', { method: 'PU
 | `saveSend` | `save-send` | `both` | `both`, `data` or `changes`. |
 | `saveHeaders` | `save-headers` | | Extra headers (JSON), e.g. `{"X-CSRF-Token": "..."}`. |
 | `onSave` | | | Function instead of a URL. |
-| `persist` | `persist` | | Keep in this browser under this name. |
 
-Methods: `save(force?)` resolves to `true` when saved, `isDirty()`, `clearPersisted()`.
+Methods: `save(force?)` resolves to `true` when saved, and `isDirty()`.
 Events: `saving`, `saved` (payload, response), `saveError` (error, payload). On the HTML tag they are
 `saved` and `save-error` DOM events, in Vue `@saved` and `@save-error`, in React `onSaved` and `onSaveError`.

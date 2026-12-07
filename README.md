@@ -24,7 +24,7 @@ import { NativeSheet } from '@nativesheet/react'
 ```
 
 Saving is one attribute: `<native-sheet src="/sheet.json" save-url="/save.php">` sends `{ data, changes }`
-as JSON after each edit. Or `persist="name"` to keep it in the browser, or `onSave` in React/Vue.
+as JSON after each edit. Or `save-mode="manual"` for a Save button, or `onSave` in React/Vue.
 
 ## Packages
 

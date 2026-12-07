@@ -1,11 +1,3 @@
-const storage = () => {
-  try {
-    return globalThis.localStorage ?? null
-  } catch {
-    return null
-  }
-}
-
 /**
  * Saving, with no code:
  *
@@ -16,9 +8,8 @@ const storage = () => {
  *   saveHeaders: {}         extra headers, e.g. { Authorization: 'Bearer ...' }
  *   saveSend: 'both' | 'data' | 'changes'   what goes in the body
  *   onSave: (payload) => Promise | void     your own save function instead of a URL
- *   persist: 'my-key'       also keep the data in this browser (localStorage) and restore it on load
  *
- * Adds grid.save(), grid.isDirty(), grid.clearPersisted().
+ * Adds grid.save() and grid.isDirty().
  * Events: 'saving' (payload), 'saved' (payload, response), 'saveError' (error, payload).
  */
 export const save = {
@@ -29,18 +20,7 @@ export const save = {
     let pending = new Map() // "row:col" -> change
     let structural = false
     let timer
-    let persistTimer
     let inflight = null
-
-    // Restore from the browser first, so edits made earlier come back.
-    if (o.persist) {
-      try {
-        const saved = storage()?.getItem('nativesheet:' + o.persist)
-        if (saved) grid.update({ data: JSON.parse(saved) })
-      } catch {
-        /* storage blocked or corrupt: start from the given data */
-      }
-    }
 
     const hasTarget = () => !!(o.saveUrl || o.onSave)
 
@@ -92,19 +72,8 @@ export const save = {
     }
 
     grid.isDirty = () => pending.size > 0 || structural
-    grid.clearPersisted = () => storage()?.removeItem('nativesheet:' + o.persist)
 
     const schedule = () => {
-      if (o.persist) {
-        clearTimeout(persistTimer)
-        persistTimer = setTimeout(() => {
-          try {
-            storage()?.setItem('nativesheet:' + o.persist, JSON.stringify(grid.data))
-          } catch {
-            /* quota or blocked storage */
-          }
-        }, 300)
-      }
       if (hasTarget() && (o.saveMode || 'auto') === 'auto') {
         clearTimeout(timer)
         timer = setTimeout(() => grid.save(), o.saveDelay ?? 800)
@@ -142,9 +111,8 @@ export const save = {
     return () => {
       offs.forEach((off) => off())
       clearTimeout(timer)
-      clearTimeout(persistTimer)
       globalThis.removeEventListener?.('beforeunload', beforeUnload)
-      for (const k of ['save', 'isDirty', 'clearPersisted']) delete grid[k]
+      for (const k of ['save', 'isDirty']) delete grid[k]
     }
   },
 }

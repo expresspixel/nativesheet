@@ -86,8 +86,8 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
     </div>
     <div id="sheet"></div>
   </section>
-  <p class="note">Sample data. Edit anything: change a quantity and watch the totals update. Try typing <code>=AVERAGE(C1:C5)</code> in an empty cell. Your edits are saved in this browser, so they're still here when you come back.</p>
-  <details class="payload"><summary>What your server would receive on save</summary><pre><code id="payload">Edit a cell to see the request body.</code></pre></details>
+  <p class="note">Sample data. Edit anything: change a quantity and watch the totals update. Try typing <code>=AVERAGE(C1:C5)</code> in an empty cell. Each edit triggers a save; open the box below to see the JSON your server would get.</p>
+  <details class="payload" open><summary>What your server would receive on save</summary><pre><code id="payload">Edit a cell to see the request body.</code></pre></details>
 
   <h3>It might be useful for you if:</h3>
   <ul>
@@ -192,10 +192,6 @@ echo '{"ok": true}';</code></pre>
   sheet.addEventListener('save-error', (e) =&gt; alert(e.detail.error.message))
 &lt;/script&gt;</code></pre>
 
-  <h3>Keep it in the browser, no server</h3>
-  <p><code>persist</code> stores the sheet in the visitor's browser and brings it back when they return. The demo above uses it.</p>
-<pre><code>&lt;native-sheet persist="my-budget"&gt;...&lt;/native-sheet&gt;</code></pre>
-
   <h3>Your own save function</h3>
   <p>In JavaScript, Vue and React, pass <code>onSave</code>. It gets the same <code>{ data, changes }</code> and can return a promise.</p>
 <pre><code>// React
@@ -214,7 +210,6 @@ echo '{"ok": true}';</code></pre>
       <tr><td><code>saveSend</code></td><td><code>save-send</code></td><td><code>both</code> (default), <code>data</code>, or <code>changes</code> for big sheets</td></tr>
       <tr><td><code>saveHeaders</code></td><td><code>save-headers</code></td><td>Extra headers as JSON, e.g. a CSRF token</td></tr>
       <tr><td><code>onSave</code></td><td></td><td>Your own function instead of a URL</td></tr>
-      <tr><td><code>persist</code></td><td><code>persist</code></td><td>Also keep the sheet in this browser under a name</td></tr>
     </tbody>
   </table>
   <p>Events: <code>saved</code> and <code>save-error</code> in HTML and Vue, <code>onSaved</code> and <code>onSaveError</code> in React. If a save fails, the edits are kept and sent again with the next save.</p>
@@ -319,7 +314,6 @@ grid.use(negativeRed)</code></pre>
     const grid = NS.createSheet(box, {
       height: 'auto',
       data: sample(),
-      persist: 'nativesheet-demo',
       saveDelay: 600,
       onSave: (body) => {
         const preview = { data: body.data.slice(0, 2).concat(['...']), changes: body.changes }
@@ -350,7 +344,6 @@ grid.use(negativeRed)</code></pre>
     grid.on('change', () => ((statusEl.textContent = 'Saving...'), statusEl.classList.remove('on')))
     grid.on('saved', () => ((statusEl.textContent = 'Saved ' + time()), statusEl.classList.add('on')))
     document.getElementById('reset').onclick = () => {
-      grid.clearPersisted()
       grid.update({ data: sample() })
       statusEl.textContent = 'Reset to sample'
       payloadEl.textContent = 'Edit a cell to see the request body.'
