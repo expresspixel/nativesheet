@@ -9,7 +9,7 @@ You need Node 20+ and [pnpm](https://pnpm.io).
 ```sh
 pnpm install
 pnpm test        # Vitest (jsdom)
-pnpm build       # CDN bundle -> packages/element/dist, plus examples/ and site/ standalone pages
+pnpm build       # CDN bundle -> packages/nativesheet/dist, plus examples/ and site/ standalone pages
 pnpm docs:dev    # docs with live demos at http://localhost:5173
 ```
 
@@ -25,7 +25,7 @@ pnpm docs:dev    # docs with live demos at http://localhost:5173
 ```
 packages/core/src/grid.js      grid: data, rendering, selection, keyboard, editing, hooks
 packages/core/src/plugins/     formulas, history, clipboard, validation, save
-packages/element/              <native-sheet> + the CDN build
+packages/nativesheet/              <native-sheet> + the CDN build
 packages/react/, packages/vue/ thin wrappers
 docs/                          VitePress docs
 tests/                         Vitest

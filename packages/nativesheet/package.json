@@ -1,21 +1,24 @@
 {
-  "name": "@nativesheet/element",
+  "name": "nativesheet",
   "version": "0.1.0",
-  "description": "<native-sheet> Web Component: drop a datagrid into any HTML page with a script tag and JSON.",
+  "description": "Spreadsheet datagrid with Excel formulas for any web page: one script tag (jsDelivr/unpkg) and a <native-sheet> tag with JSON. Also re-exports the full JS API.",
   "keywords": [
     "datagrid",
     "spreadsheet",
+    "data-grid",
     "web-component",
     "custom-element",
     "cdn",
     "excel",
-    "formulas"
+    "formulas",
+    "table",
+    "grid"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/expresspixel/nativesheet.git",
-    "directory": "packages/element"
+    "directory": "packages/nativesheet"
   },
   "homepage": "https://github.com/expresspixel/nativesheet#readme",
   "bugs": {

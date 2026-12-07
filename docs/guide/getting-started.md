@@ -12,7 +12,7 @@ This is the quickest way to start. Add one script tag, then put a `<native-sheet
 wherever you want a grid and describe it with JSON:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@nativesheet/element@0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
 
 <native-sheet>
   <script type="application/json">
@@ -41,7 +41,7 @@ That's it. See [Plain HTML](./html) for other ways to pass data (attributes, a J
 npm install @nativesheet/react   # React
 npm install @nativesheet/vue     # Vue 3
 npm install @nativesheet/core    # plain JavaScript / any framework
-npm install @nativesheet/element # <native-sheet> Web Component via npm
+npm install nativesheet # <native-sheet> Web Component via npm
 ```
 
 ::: code-group
@@ -82,7 +82,7 @@ The same options work everywhere: `data`, `columns`, `height`, `readOnly`, `form
 | Package | What it is |
 | --- | --- |
 | `@nativesheet/core` | The grid engine and built-in plugins. Plain ES modules, no framework. |
-| `@nativesheet/element` | The `<native-sheet>` tag, plus the CDN bundle (`dist/nativesheet.umd.js`). |
+| `nativesheet` | The `<native-sheet>` tag, plus the CDN bundle (`dist/nativesheet.umd.js`). |
 | `@nativesheet/react` | `<NativeSheet>` for React 17+. |
 | `@nativesheet/vue` | `<NativeSheet>` for Vue 3. |
 

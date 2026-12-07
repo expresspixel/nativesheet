@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "build": "pnpm --filter @nativesheet/element build && node scripts/examples.js",
+    "build": "pnpm --filter nativesheet build && node scripts/examples.js",
     "test": "vitest run",
     "docs:dev": "vitepress dev docs",
     "docs:build": "pnpm build && vitepress build docs",
@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@nativesheet/core": "workspace:*",
-    "@nativesheet/element": "workspace:*",
+    "nativesheet": "workspace:*",
     "@nativesheet/react": "workspace:*",
     "@nativesheet/vue": "workspace:*",
     "jsdom": "^26.1.0",

@@ -2,7 +2,7 @@
 // standalone.html (bundle inlined) that works when opened from anywhere, even on its own.
 import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 
-const bundle = 'packages/element/dist/nativesheet.umd.js'
+const bundle = 'packages/nativesheet/dist/nativesheet.umd.js'
 const js = readFileSync(bundle, 'utf8').replace(/<\/script/gi, '<\\/script')
 
 for (const dir of ['examples/html', 'site']) {

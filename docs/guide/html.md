@@ -3,10 +3,10 @@
 Load the bundle once per page:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@nativesheet/element@0"></script>
-<!-- or unpkg: https://unpkg.com/@nativesheet/element@0 -->
-<!-- production: pin an exact version, e.g. @nativesheet/element@0.1.0 -->
-<!-- or self-host: node_modules/@nativesheet/element/dist/nativesheet.umd.js -->
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
+<!-- or unpkg: https://unpkg.com/nativesheet@0 -->
+<!-- production: pin an exact version, e.g. nativesheet@0.1.0 -->
+<!-- or self-host: node_modules/nativesheet/dist/nativesheet.umd.js -->
 ```
 
 It registers the `<native-sheet>` tag and exposes `window.NativeSheet`.

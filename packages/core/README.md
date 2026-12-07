@@ -27,6 +27,6 @@ grid.on('change', (changes, source) => console.log(changes, source))
 Ships as plain ES modules (no build step). Using React, Vue or plain HTML? See
 [@nativesheet/react](https://www.npmjs.com/package/@nativesheet/react),
 [@nativesheet/vue](https://www.npmjs.com/package/@nativesheet/vue) and
-[@nativesheet/element](https://www.npmjs.com/package/@nativesheet/element).
+[nativesheet](https://www.npmjs.com/package/nativesheet).
 
 MIT licensed.

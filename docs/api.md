@@ -68,5 +68,5 @@ import {
 } from '@nativesheet/core'
 ```
 
-`@nativesheet/core/lite` exports the grid without plugins. `@nativesheet/element` re-exports everything
+`@nativesheet/core/lite` exports the grid without plugins. `nativesheet` re-exports everything
 above plus `NativeSheetElement`; the CDN bundle puts them on `window.NativeSheet`.

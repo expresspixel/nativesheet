@@ -14,7 +14,7 @@ Add the script, then put a `<native-sheet>` tag on the page with your data as JS
 Values that start with `=` are formulas.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@nativesheet/element@0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
 
 <native-sheet>
   <script type="application/json">
@@ -35,7 +35,7 @@ Values that start with `=` are formulas.
 </native-sheet>
 ```
 
-jsDelivr is the main CDN; unpkg works too: `https://unpkg.com/@nativesheet/element@0`. `@0` keeps you on the latest 0.x release; pin an exact version such as `@0.1.0` for production.
+jsDelivr is the main CDN; unpkg works too: `https://unpkg.com/nativesheet@0`. `@0` keeps you on the latest 0.x release; pin an exact version such as `@0.1.0` for production.
 
 No build step. Other ways to pass data:
 
@@ -143,7 +143,7 @@ See [docs/guide/plugins.md](docs/guide/plugins.md).
 
 | Package | |
 | --- | --- |
-| [`@nativesheet/element`](packages/element) | `<native-sheet>` Web Component and the CDN bundle |
+| [`nativesheet`](packages/nativesheet) | `<native-sheet>` Web Component and the CDN bundle |
 | [`@nativesheet/vue`](packages/vue) | Vue 3 component |
 | [`@nativesheet/react`](packages/react) | React component (17, 18, 19) |
 | [`@nativesheet/core`](packages/core) | The grid engine and built-in plugins, no framework |

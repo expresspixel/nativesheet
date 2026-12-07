@@ -1,4 +1,4 @@
-# @nativesheet/element
+# nativesheet
 
 The `<native-sheet>` Web Component: a spreadsheet datagrid for any HTML page, configured with JSON.
 Part of [NativeSheet](https://github.com/expresspixel/nativesheet).
@@ -8,7 +8,7 @@ Part of [NativeSheet](https://github.com/expresspixel/nativesheet).
 ## CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@nativesheet/element@0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
 
 <native-sheet save-url="/save.php">
   <script type="application/json">
@@ -17,17 +17,18 @@ Part of [NativeSheet](https://github.com/expresspixel/nativesheet).
 </native-sheet>
 ```
 
-Also on unpkg: `https://unpkg.com/@nativesheet/element@0`. Pin an exact version (`@0.1.0`) in production. The bundle includes everything
+Also on unpkg: `https://unpkg.com/nativesheet@0`. Pin an exact version (`@0.1.0`) in production. The bundle includes everything
 and exposes `window.NativeSheet` (`NativeSheet.createSheet(el, options)`).
 
 ## npm
 
 ```sh
-npm install @nativesheet/element
+npm install nativesheet
 ```
 
 ```js
-import '@nativesheet/element' // registers <native-sheet>
+import 'nativesheet' // registers <native-sheet>
+import { createSheet } from 'nativesheet' // the full JS API is exported too
 ```
 
 ## Configuring

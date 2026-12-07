@@ -11,9 +11,6 @@ importers:
       '@nativesheet/core':
         specifier: workspace:*
         version: link:packages/core
-      '@nativesheet/element':
-        specifier: workspace:*
-        version: link:packages/element
       '@nativesheet/react':
         specifier: workspace:*
         version: link:packages/react
@@ -23,6 +20,9 @@ importers:
       jsdom:
         specifier: ^26.1.0
         version: 26.1.0
+      nativesheet:
+        specifier: workspace:*
+        version: link:packages/nativesheet
       react:
         specifier: ^19.1.0
         version: 19.3.1
@@ -57,7 +57,7 @@ importers:
         specifier: ^1.0.19
         version: 1.0.19
 
-  packages/element:
+  packages/nativesheet:
     dependencies:
       '@nativesheet/core':
         specifier: workspace:*

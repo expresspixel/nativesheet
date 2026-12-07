@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import '@nativesheet/element'
+import 'nativesheet'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { act } from 'react'

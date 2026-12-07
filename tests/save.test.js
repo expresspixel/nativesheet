@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { createSheet } from '@nativesheet/core'
-import '@nativesheet/element'
+import 'nativesheet'
 
 const mount = (opts) => createSheet(document.body.appendChild(document.createElement('div')), opts)
 afterEach(() => vi.useRealTimers())
