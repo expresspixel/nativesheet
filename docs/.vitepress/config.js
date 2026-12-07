@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
+  // GitHub Pages serves the docs at /nativesheet/docs/; local dev stays at /.
+  base: process.env.DOCS_BASE || '/',
   title: 'NativeSheet',
   description: 'Open-source (MIT) spreadsheet datagrid for HTML, React and Vue, with Excel formulas.',
   vite: { define: { 'process.env.NODE_ENV': '"production"' } },

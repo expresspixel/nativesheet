@@ -6,6 +6,8 @@ Drop it into plain HTML with one script tag, or use it from Vue, React or any Ja
 
 Plain JavaScript, no framework required, MIT licensed.
 
+**[Live demo](https://expresspixel.github.io/nativesheet/)** · [Docs](https://expresspixel.github.io/nativesheet/docs/)
+
 ![NativeSheet: a budget sheet with formulas, a formula bar, checkboxes and dropdowns](docs/public/screenshot.png)
 
 ## Quick start: plain HTML
