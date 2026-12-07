@@ -8,7 +8,7 @@ Part of [NativeSheet](https://github.com/expresspixel/nativesheet).
 ## CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"></script>
 
 <native-sheet save-url="/save.php">
   <script type="application/json">
@@ -17,7 +17,7 @@ Part of [NativeSheet](https://github.com/expresspixel/nativesheet).
 </native-sheet>
 ```
 
-Also on unpkg: `https://unpkg.com/nativesheet@0`. Pin an exact version (`@0.1.0`) in production. The bundle includes everything
+Also on unpkg: `https://unpkg.com/nativesheet@0.1.0`. Use `@0` instead for the latest 0.x release. The bundle includes everything
 and exposes `window.NativeSheet` (`NativeSheet.createSheet(el, options)`).
 
 ## npm

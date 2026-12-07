@@ -16,7 +16,7 @@ Add the script, then put a `<native-sheet>` tag on the page with your data as JS
 Values that start with `=` are formulas.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"></script>
 
 <native-sheet>
   <script type="application/json">
@@ -37,7 +37,7 @@ Values that start with `=` are formulas.
 </native-sheet>
 ```
 
-jsDelivr is the main CDN; unpkg works too: `https://unpkg.com/nativesheet@0`. `@0` keeps you on the latest 0.x release; pin an exact version such as `@0.1.0` for production.
+jsDelivr is the main CDN. Pin `@0.1.0` as above, or use `@0` for the latest 0.x release. unpkg also works: `https://unpkg.com/nativesheet@0.1.0`.
 
 No build step. Other ways to pass data:
 
@@ -153,7 +153,7 @@ See [docs/guide/plugins.md](docs/guide/plugins.md).
 ## Documentation
 
 The docs live in [`docs/`](docs) (VitePress, with live demos). Run `pnpm docs:dev` to browse them locally.
-A landing page with a live demo is in [`site/`](site); open `site/standalone.html` in a browser.
+A landing page with a live demo is in [`site/`](site); it's live at https://expresspixel.github.io/nativesheet/.
 
 ## Built on
 

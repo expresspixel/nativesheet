@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 const bundle = 'packages/nativesheet/dist/nativesheet.umd.js'
 const js = readFileSync(bundle, 'utf8').replace(/<\/script/gi, '<\\/script')
 
-for (const dir of ['examples/html', 'site']) {
+for (const dir of ['examples/html']) {
   copyFileSync(bundle, `${dir}/nativesheet.umd.js`)
   const page = readFileSync(`${dir}/index.html`, 'utf8')
   const html = page.replace(/<script src="\.\/nativesheet\.umd\.js"><\/script>/, () => `<script>${js}</script>`)

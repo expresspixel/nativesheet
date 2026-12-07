@@ -3,9 +3,9 @@
 Load the bundle once per page:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
-<!-- or unpkg: https://unpkg.com/nativesheet@0 -->
-<!-- production: pin an exact version, e.g. nativesheet@0.1.0 -->
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"></script>
+<!-- or unpkg: https://unpkg.com/nativesheet@0.1.0 -->
+<!-- or nativesheet@0 for the latest 0.x release -->
 <!-- or self-host: node_modules/nativesheet/dist/nativesheet.umd.js -->
 ```
 

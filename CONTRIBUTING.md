@@ -9,7 +9,7 @@ You need Node 20+ and [pnpm](https://pnpm.io).
 ```sh
 pnpm install
 pnpm test        # Vitest (jsdom)
-pnpm build       # CDN bundle -> packages/nativesheet/dist, plus examples/ and site/ standalone pages
+pnpm build       # CDN bundle -> packages/nativesheet/dist, plus the examples/html standalone page
 pnpm docs:dev    # docs with live demos at http://localhost:5173
 ```
 

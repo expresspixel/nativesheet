@@ -12,7 +12,7 @@ This is the quickest way to start. Add one script tag, then put a `<native-sheet
 wherever you want a grid and describe it with JSON:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nativesheet@0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"></script>
 
 <native-sheet>
   <script type="application/json">

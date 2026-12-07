@@ -62,6 +62,10 @@ th{font-weight:600;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font:14px system-ui,sans-serif;color:var(--mute)}
 #sheet{--ns-bg:var(--bg);--ns-color:var(--ink);--ns-grid:var(--line);--ns-accent:var(--accent);--ns-head-bg:light-dark(#f6f8f7,#191c1a);--ns-head-color:var(--mute);--ns-head-hl:light-dark(#dcefe4,#1d3a2b);--ns-sel:light-dark(#e8f5ee,#173022);--ns-invalid:light-dark(#ffebe9,#3d1d1d)}
 @media(max-width:600px){body{font-size:17px}h2{font-size:24px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}}
+.cdn{display:flex;align-items:center;gap:8px;max-width:640px;margin:0 auto 22px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--code);font:14px system-ui,sans-serif}
+.cdn span{font-weight:600;color:var(--accent)}
+.cdn code{flex:1;font-size:13px;background:none;padding:0;overflow-x:auto;white-space:nowrap;overflow-wrap:normal}
+.cdn button{font:500 13px system-ui,sans-serif;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
 </style>
 </head>
 <body>
@@ -73,6 +77,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
 <main id="top">
   <h1>A tiny spreadsheet you can drop into any web page</h1>
   <div class="cta"><a href="#embed">get started</a><a href="#demo">try the sheet</a></div>
+  <div class="cdn"><span>CDN</span><code id="cdnurl">&lt;script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"&gt;&lt;/script&gt;</code><button type="button" id="cdncopy">Copy</button></div>
   <p class="lead">NativeSheet is a fast, open-source datagrid that feels like Excel: click a cell and type, use formulas, copy and paste with your spreadsheet app. Add it with one script tag and a bit of JSON, or use it from Vue and React.</p>
 
   <section id="demo" class="demo" aria-label="Live example sheet">
@@ -113,8 +118,8 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
   <ol class="steps">
     <li><b>Add the script</b>
       <p>Put this once on your page, in the <code>head</code> or before the closing <code>body</code> tag.</p>
-<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/nativesheet@0"&gt;&lt;/script&gt;</code></pre>
-      <p>Served by jsDelivr. Prefer unpkg? Use <code>https://unpkg.com/nativesheet@0</code>. For production, pin an exact version like <code>@0.1.0</code>.</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"&gt;&lt;/script&gt;</code></pre>
+      <p>Served free by jsDelivr. Use <code>@0.1.0</code> to pin this exact version, or <code>@0</code> to always get the latest 0.x release. unpkg works too: <code>https://unpkg.com/nativesheet@0.1.0</code></p>
     </li>
     <li><b>Add a sheet with your data as JSON</b>
       <p>Put the tag where you want the grid. Values starting with <code>=</code> are formulas.</p>
@@ -290,13 +295,13 @@ grid.use(negativeRed)</code></pre>
 
 <footer>NativeSheet is open source under the MIT License. <a href="https://github.com/expresspixel/nativesheet">GitHub</a></footer>
 
-<script src="./nativesheet.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nativesheet@0.1.0"></script>
 <script>
 {
   const NS = window.NativeSheet
   const box = document.getElementById('sheet')
   if (!NS) {
-    box.innerHTML = '<p style="padding:24px;font:15px system-ui">The grid script did not load. Open <b>standalone.html</b> instead.</p>'
+    box.innerHTML = '<p style="padding:24px;font:15px system-ui">The grid script did not load. Check your connection to cdn.jsdelivr.net and reload.</p>'
   } else {
     const money = { style: 'currency', currency: 'USD' }
     const statusEl = document.getElementById('status')
@@ -375,6 +380,13 @@ grid.use(negativeRed)</code></pre>
       )
     pre.append(b)
   }
+
+  const cdnCopy = document.getElementById('cdncopy')
+  cdnCopy.onclick = () =>
+    navigator.clipboard.writeText(document.getElementById('cdnurl').textContent).then(
+      () => ((cdnCopy.textContent = 'Copied'), setTimeout(() => (cdnCopy.textContent = 'Copy'), 1500)),
+      () => (cdnCopy.textContent = 'Select and copy'),
+    )
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

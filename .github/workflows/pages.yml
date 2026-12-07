@@ -35,7 +35,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site/docs _site/examples
-          cp site/index.html site/standalone.html site/nativesheet.umd.js _site/
+          cp site/index.html _site/
           cp -r docs/.vitepress/dist/. _site/docs/
           cp examples/html/index.html examples/html/nativesheet.umd.js _site/examples/
           touch _site/.nojekyll
