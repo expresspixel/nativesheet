@@ -1,0 +1,12 @@
+{
+  "name": "@nativesheet/react",
+  "version": "0.1.0",
+  "description": "React component for NativeSheet.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src"],
+  "dependencies": { "@nativesheet/core": "workspace:*" },
+  "peerDependencies": { "react": ">=17" }
+}

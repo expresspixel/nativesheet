@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NativeSheet: plain HTML</title>
+  <!-- From a CDN once published: <script src="https://unpkg.com/@nativesheet/element"></script> -->
+  <script src="../../packages/element/dist/nativesheet.umd.js"></script>
+  <style>body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; }</style>
+</head>
+<body>
+  <h1>NativeSheet in plain HTML</h1>
+
+  <h2>1. Spreadsheet with formulas</h2>
+  <native-sheet id="budget" height="260">
+    <script type="application/json">
+      {
+        "columns": [
+          { "title": "Item" },
+          { "title": "Qty", "type": "numeric" },
+          { "title": "Price", "type": "numeric", "format": { "style": "currency", "currency": "USD" } },
+          { "title": "Total", "type": "numeric", "format": { "style": "currency", "currency": "USD" }, "readOnly": true },
+          { "title": "Paid", "type": "checkbox" },
+          { "title": "Category", "type": "dropdown", "source": ["Hardware", "Software", "Services"] }
+        ],
+        "data": [
+          ["Laptop", 2, 1299, "=B1*C1", true, "Hardware"],
+          ["License", 5, 199, "=B2*C2", false, "Software"],
+          ["Support", 1, 950, "=B3*C3", false, "Services"],
+          ["Grand total", "", "", "=SUM(D1:D3)", "", ""]
+        ]
+      }
+    </script>
+  </native-sheet>
+
+  <h2>2. Data grid from a JSON attribute</h2>
+  <native-sheet height="200" data='[{"name":"Ada","email":"ada@example.com","age":36},{"name":"Linus","email":"linus@example","age":54}]'
+    columns='[{"key":"name","title":"Name"},{"key":"email","title":"Email","validator":"email"},{"key":"age","title":"Age","type":"numeric"}]'>
+  </native-sheet>
+
+  <h2>3. 100,000 rows</h2>
+  <div id="big"></div>
+  <script>
+    const rows = Array.from({ length: 100000 }, (_, i) => [i + 1, 'Row ' + (i + 1), Math.round(Math.random() * 1000), '=C' + (i + 1) + '*2'])
+    NativeSheet.createSheet('#big', { data: rows, height: 300, columns: [{ title: 'ID', type: 'numeric' }, { title: 'Name' }, { title: 'Value', type: 'numeric' }, { title: 'Double', type: 'numeric' }] })
+    document.getElementById('budget').addEventListener('change', (e) => console.log('changed', e.detail))
+  </script>
+</body>
+</html>

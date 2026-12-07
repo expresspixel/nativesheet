@@ -1,0 +1,35 @@
+{
+  "name": "@nativesheet/core",
+  "version": "0.1.0",
+  "description": "Fast, modular, framework-agnostic spreadsheet-style datagrid with Excel formulas.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./lite": "./src/lite.js",
+    "./plugins/*": "./src/plugins/*.js"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "./src/index.js"
+  ],
+  "keywords": [
+    "datagrid",
+    "spreadsheet",
+    "grid",
+    "excel",
+    "formulas",
+    "table",
+    "handsontable-alternative"
+  ],
+  "dependencies": {
+    "@formulajs/formulajs": "^4.6.1",
+    "@tanstack/table-core": "^8.21.3",
+    "@tanstack/virtual-core": "^3.13.12",
+    "fast-formula-parser": "^1.0.19"
+  }
+}

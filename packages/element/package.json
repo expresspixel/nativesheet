@@ -1,0 +1,15 @@
+{
+  "name": "@nativesheet/element",
+  "version": "0.1.0",
+  "description": "<native-sheet> Web Component: drop a datagrid into any HTML page with a script tag and JSON.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js", "./dist/*": "./dist/*" },
+  "unpkg": "./dist/nativesheet.umd.js",
+  "jsdelivr": "./dist/nativesheet.umd.js",
+  "files": ["src", "dist"],
+  "sideEffects": true,
+  "scripts": { "build": "vite build" },
+  "dependencies": { "@nativesheet/core": "workspace:*" }
+}

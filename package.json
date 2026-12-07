@@ -1,0 +1,25 @@
+{
+  "name": "nativesheet-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "pnpm --filter @nativesheet/element build",
+    "test": "vitest run",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "pnpm build && vitepress build docs"
+  },
+  "devDependencies": {
+    "@nativesheet/core": "workspace:*",
+    "@nativesheet/element": "workspace:*",
+    "@nativesheet/react": "workspace:*",
+    "@nativesheet/vue": "workspace:*",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^7.0.0",
+    "vitepress": "^1.6.3",
+    "vitest": "^3.2.4",
+    "vue": "^3.5.17"
+  }
+}

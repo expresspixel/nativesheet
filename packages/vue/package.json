@@ -1,0 +1,12 @@
+{
+  "name": "@nativesheet/vue",
+  "version": "0.1.0",
+  "description": "Vue 3 component for NativeSheet.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src"],
+  "dependencies": { "@nativesheet/core": "workspace:*" },
+  "peerDependencies": { "vue": ">=3.3" }
+}
