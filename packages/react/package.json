@@ -2,11 +2,41 @@
   "name": "@nativesheet/react",
   "version": "0.1.0",
   "description": "React component for NativeSheet.",
+  "keywords": [
+    "react",
+    "datagrid",
+    "spreadsheet",
+    "excel",
+    "formulas",
+    "react-component"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativesheet/nativesheet.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/nativesheet/nativesheet#readme",
+  "bugs": {
+    "url": "https://github.com/nativesheet/nativesheet/issues"
+  },
   "type": "module",
   "main": "./src/index.js",
-  "exports": { ".": "./src/index.js" },
-  "files": ["src"],
-  "dependencies": { "@nativesheet/core": "workspace:*" },
-  "peerDependencies": { "react": ">=17" }
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@nativesheet/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

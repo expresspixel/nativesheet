@@ -2,7 +2,26 @@
   "name": "@nativesheet/core",
   "version": "0.1.0",
   "description": "Fast, modular, framework-agnostic spreadsheet-style datagrid with Excel formulas.",
+  "keywords": [
+    "datagrid",
+    "spreadsheet",
+    "data-grid",
+    "excel",
+    "formulas",
+    "table",
+    "grid",
+    "virtual-scroll"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativesheet/nativesheet.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/nativesheet/nativesheet#readme",
+  "bugs": {
+    "url": "https://github.com/nativesheet/nativesheet/issues"
+  },
   "type": "module",
   "main": "./src/index.js",
   "module": "./src/index.js",
@@ -12,24 +31,20 @@
     "./plugins/*": "./src/plugins/*.js"
   },
   "files": [
-    "src"
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "./src/index.js"
-  ],
-  "keywords": [
-    "datagrid",
-    "spreadsheet",
-    "grid",
-    "excel",
-    "formulas",
-    "table",
-    "handsontable-alternative"
   ],
   "dependencies": {
     "@formulajs/formulajs": "^4.6.1",
     "@tanstack/table-core": "^8.21.3",
     "@tanstack/virtual-core": "^3.13.12",
     "fast-formula-parser": "^1.0.19"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

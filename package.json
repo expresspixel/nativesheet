@@ -7,7 +7,8 @@
     "build": "pnpm --filter @nativesheet/element build && node scripts/examples.js",
     "test": "vitest run",
     "docs:dev": "vitepress dev docs",
-    "docs:build": "pnpm build && vitepress build docs"
+    "docs:build": "pnpm build && vitepress build docs",
+    "release:check": "pnpm build && pnpm -r publish --dry-run --no-git-checks"
   },
   "devDependencies": {
     "@nativesheet/core": "workspace:*",
@@ -21,5 +22,10 @@
     "vitepress": "^1.6.3",
     "vitest": "^3.2.4",
     "vue": "^3.5.17"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativesheet/nativesheet.git"
   }
 }

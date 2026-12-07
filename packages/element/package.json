@@ -2,14 +2,49 @@
   "name": "@nativesheet/element",
   "version": "0.1.0",
   "description": "<native-sheet> Web Component: drop a datagrid into any HTML page with a script tag and JSON.",
+  "keywords": [
+    "datagrid",
+    "spreadsheet",
+    "web-component",
+    "custom-element",
+    "cdn",
+    "excel",
+    "formulas"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativesheet/nativesheet.git",
+    "directory": "packages/element"
+  },
+  "homepage": "https://github.com/nativesheet/nativesheet#readme",
+  "bugs": {
+    "url": "https://github.com/nativesheet/nativesheet/issues"
+  },
   "type": "module",
   "main": "./src/index.js",
-  "exports": { ".": "./src/index.js", "./dist/*": "./dist/*" },
+  "exports": {
+    ".": "./src/index.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "unpkg": "./dist/nativesheet.umd.js",
   "jsdelivr": "./dist/nativesheet.umd.js",
-  "files": ["src", "dist"],
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": true,
-  "scripts": { "build": "vite build" },
-  "dependencies": { "@nativesheet/core": "workspace:*" }
+  "scripts": {
+    "build": "vite build",
+    "prepack": "vite build"
+  },
+  "dependencies": {
+    "@nativesheet/core": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -2,11 +2,42 @@
   "name": "@nativesheet/vue",
   "version": "0.1.0",
   "description": "Vue 3 component for NativeSheet.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "datagrid",
+    "spreadsheet",
+    "excel",
+    "formulas",
+    "vue-component"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nativesheet/nativesheet.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/nativesheet/nativesheet#readme",
+  "bugs": {
+    "url": "https://github.com/nativesheet/nativesheet/issues"
+  },
   "type": "module",
   "main": "./src/index.js",
-  "exports": { ".": "./src/index.js" },
-  "files": ["src"],
-  "dependencies": { "@nativesheet/core": "workspace:*" },
-  "peerDependencies": { "vue": ">=3.3" }
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@nativesheet/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

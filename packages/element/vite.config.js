@@ -7,6 +7,6 @@ export default defineConfig({
   build: {
     lib: { entry: 'src/index.js', name: 'NativeSheet', formats: ['es', 'umd'], fileName: (f) => (f === 'es' ? 'nativesheet.js' : 'nativesheet.umd.js') },
     target: 'es2020',
-    sourcemap: true,
+    sourcemap: false,
   },
 })
