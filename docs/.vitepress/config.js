@@ -24,6 +24,7 @@ export default defineConfig({
         text: 'Features',
         items: [
           { text: 'Columns and cell types', link: '/guide/columns' },
+          { text: 'Saving changes', link: '/guide/saving' },
           { text: 'Formulas', link: '/guide/formulas' },
           { text: 'Editing, keyboard, clipboard', link: '/guide/editing' },
           { text: 'Plugins', link: '/guide/plugins' },

@@ -8,7 +8,7 @@ import { NativeSheet as Grid } from '@nativesheet/core'
  * The data array is edited in place; keep it stable (useState/useMemo) so the grid does not reload.
  */
 export const NativeSheet = forwardRef(function NativeSheet(props, ref) {
-  const { className, style, onChange, onSelect, onReady, ...options } = props
+  const { className, style, onChange, onSelect, onReady, onSaved, onSaveError, ...options } = props
   const el = useRef(null)
   const grid = useRef(null)
   const latest = useRef(props)
@@ -19,6 +19,8 @@ export const NativeSheet = forwardRef(function NativeSheet(props, ref) {
     const g = (grid.current = new Grid(el.current, prev.current))
     g.on('change', (...a) => latest.current.onChange?.(...a))
     g.on('select', (...a) => latest.current.onSelect?.(...a))
+    g.on('saved', (...a) => latest.current.onSaved?.(...a))
+    g.on('saveError', (...a) => latest.current.onSaveError?.(...a))
     latest.current.onReady?.(g)
     return () => {
       g.destroy()

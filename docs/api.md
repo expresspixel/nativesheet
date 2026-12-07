@@ -22,6 +22,7 @@ Pass these to `createSheet(el, options)`, as React/Vue props, or as JSON / attri
 | `resizable` | `true` | Drag header edges to resize. |
 | `overscan` | `4` | Extra rows/columns drawn outside the view. |
 | `formulas`, `history`, `clipboard`, `validation` | `true` | Built-in [plugins](/guide/plugins); `false` or an options object. |
+| `saveUrl`, `saveMode`, `onSave`, `persist`, ... | | [Saving](/guide/saving#options). |
 | `plugins` | `[]` | Extra plugins: `[plugin]` or `[[plugin, options]]`. |
 | `injectStyles` | `true` | Add the default stylesheet. |
 
@@ -54,14 +55,14 @@ Row indexes are positions in your data array unless a method says "visual" (the 
 | `use(plugin, options?)` | Install a plugin. |
 | `destroy()` | |
 
-Added by plugins: `undo()`, `redo()`, `canUndo()`, `canRedo()`, `paste(text)`, `evaluate(formula)`, `recalculate()`, `validate()`.
+Added by plugins: `save()`, `isDirty()`, `clearPersisted()`, `undo()`, `redo()`, `canUndo()`, `canRedo()`, `paste(text)`, `evaluate(formula)`, `recalculate()`, `validate()`.
 
 ## Exports
 
 ```js
 import {
   NativeSheet, createSheet,          // grid
-  formulas, history, clipboard, validation, // plugins
+  formulas, history, clipboard, validation, save, // plugins
   types, validators, isValid,        // extend cell types and validators
   toTSV, parseTSV, colName, css, injectStyles, FormulaError,
 } from '@nativesheet/core'

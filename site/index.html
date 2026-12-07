@@ -38,6 +38,11 @@ h3{font-size:20px;margin:28px 0 6px}
 .bar input{flex:1 1 220px;font:15px ui-monospace,SFMono-Regular,Menlo,monospace;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 .bar button,.copy{font:500 13px system-ui,sans-serif;padding:7px 12px;border:1px solid var(--line);border-radius:4px;background:var(--code);color:var(--ink);cursor:pointer}
 .bar button:hover,.copy:hover{border-color:var(--accent)}
+.status{font:13px system-ui,sans-serif;color:var(--mute);white-space:nowrap;padding-left:4px}
+.status.on{color:var(--accent)}
+details.payload{width:min(960px,calc(100vw - 32px));margin:0 0 8px 50%;transform:translateX(-50%);font:14px system-ui,sans-serif}
+details.payload summary{cursor:pointer;color:var(--mute);padding:6px 0;min-height:32px}
+details.payload pre{max-height:260px}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #sheet .ns-root{border:0;border-radius:0}
 .note{font:13px/1.4 system-ui,sans-serif;color:var(--mute);text-align:center;margin:0 0 8px}
@@ -45,7 +50,7 @@ ul{padding-left:22px}li{margin:4px 0}
 .steps{counter-reset:s;padding:0;list-style:none}
 .steps>li{counter-increment:s;margin:22px 0}
 .steps>li>b:first-child::before{content:counter(s) ". "}
-pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:10px 0;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:38px 16px 14px;margin:10px 0;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 pre .copy{position:absolute;top:8px;right:8px;padding:4px 9px;font-size:12px}
 code{font:.85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 pre code{font-size:inherit;overflow-wrap:normal}
@@ -62,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
 <body>
 <header>
   <a class="logo" href="#top">NativeSheet <span>datagrid</span></a>
-  <nav><a href="#embed">Embed</a><a href="#vue">Vue</a><a href="#react">React</a><a href="#api">API</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#embed">Embed</a><a href="#saving">Saving</a><a href="#vue">Vue</a><a href="#react">React</a><a href="#api">API</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <main id="top">
@@ -76,10 +81,13 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
       <input id="fx" aria-label="Cell contents" placeholder="Select a cell" />
       <button id="undo" type="button">Undo</button>
       <button id="redo" type="button">Redo</button>
+      <button id="reset" type="button">Reset</button>
+      <span id="status" class="status" role="status">Saves automatically</span>
     </div>
     <div id="sheet"></div>
   </section>
-  <p class="note">Sample data. Edit anything: change a quantity and watch the totals update. Try typing <code>=AVERAGE(C1:C5)</code> in an empty cell.</p>
+  <p class="note">Sample data. Edit anything: change a quantity and watch the totals update. Try typing <code>=AVERAGE(C1:C5)</code> in an empty cell. Your edits are saved in this browser, so they're still here when you come back.</p>
+  <details class="payload"><summary>What your server would receive on save</summary><pre><code id="payload">Edit a cell to see the request body.</code></pre></details>
 
   <h3>It might be useful for you if:</h3>
   <ul>
@@ -127,13 +135,10 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
   &lt;/script&gt;
 &lt;/native-sheet&gt;</code></pre>
     </li>
-    <li><b>Get the edits back</b>
-      <p>The grid edits your data in place. Listen for changes, or read it when you save.</p>
-<pre><code>&lt;script&gt;
-  const sheet = document.querySelector('native-sheet')
-  sheet.addEventListener('change', (e) =&gt; console.log(e.detail.changes))
-  // later: fetch('/save', { method: 'POST', body: JSON.stringify(sheet.data) })
-&lt;/script&gt;</code></pre>
+    <li><b>Save changes</b>
+      <p>Add <code>save-url</code>. After each edit the sheet sends its data to that address as JSON. Load it back next time with <code>src</code>.</p>
+<pre><code>&lt;native-sheet src="/sheet.json" save-url="/save.php"&gt;&lt;/native-sheet&gt;</code></pre>
+      <p>That's the whole front end. See <a href="#saving">Saving</a> for the server side and other options.</p>
     </li>
   </ol>
 
@@ -157,6 +162,62 @@ footer{border-top:1px solid var(--line);padding:24px 16px;text-align:center;font
   { "title": "Size", "type": "dropdown", "source": ["S", "M", "L"] },
   { "title": "Shipped", "type": "date", "readOnly": true }
 ]</code></pre>
+
+  <h2 id="saving">Saving changes</h2>
+  <p>Pick the one that fits. They all work the same in HTML, Vue and React.</p>
+
+  <h3>Send edits to your server</h3>
+  <p>With <code>save-url</code>, the sheet POSTs JSON a moment after each edit. The body has the full <code>data</code> and the list of <code>changes</code>:</p>
+<pre><code>{
+  "data": [["Laptop", 5, 1299, "=B1*C1"], ...],
+  "changes": [{ "row": 0, "col": 1, "key": 1, "old": 4, "value": 5 }]
+}</code></pre>
+  <p>The smallest server that works, in PHP. It saves the sheet to a file that <code>src</code> loads next time:</p>
+<pre><code>&lt;?php // save.php
+file_put_contents('sheet.json', file_get_contents('php://input'));
+echo '{"ok": true}';</code></pre>
+  <p>Or in Node with Express:</p>
+<pre><code>app.post('/save', express.json({ limit: '10mb' }), async (req, res) =&gt; {
+  await db.saveSheet(req.body.data)   // or apply req.body.changes
+  res.json({ ok: true })
+})</code></pre>
+
+  <h3>Save with a button</h3>
+  <p>Use <code>save-mode="manual"</code>. Then nothing is sent until you call <code>save()</code> or the user presses Ctrl+S (Cmd+S on a Mac).</p>
+<pre><code>&lt;native-sheet id="sheet" save-url="/save.php" save-mode="manual"&gt;...&lt;/native-sheet&gt;
+&lt;button onclick="sheet.save()"&gt;Save&lt;/button&gt;
+
+&lt;script&gt;
+  sheet.addEventListener('saved', () =&gt; alert('Saved'))
+  sheet.addEventListener('save-error', (e) =&gt; alert(e.detail.error.message))
+&lt;/script&gt;</code></pre>
+
+  <h3>Keep it in the browser, no server</h3>
+  <p><code>persist</code> stores the sheet in the visitor's browser and brings it back when they return. The demo above uses it.</p>
+<pre><code>&lt;native-sheet persist="my-budget"&gt;...&lt;/native-sheet&gt;</code></pre>
+
+  <h3>Your own save function</h3>
+  <p>In JavaScript, Vue and React, pass <code>onSave</code>. It gets the same <code>{ data, changes }</code> and can return a promise.</p>
+<pre><code>// React
+&lt;NativeSheet data={rows} onSave={({ changes }) =&gt; api.patch('/sheet', changes)} /&gt;
+
+// Vue
+&lt;NativeSheet :data="rows" :on-save="({ changes }) =&gt; api.patch('/sheet', changes)" /&gt;</code></pre>
+
+  <table class="stack">
+    <thead><tr><th>Option</th><th>Attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>saveUrl</code></td><td><code>save-url</code></td><td>Where to send the JSON</td></tr>
+      <tr><td><code>saveMode</code></td><td><code>save-mode</code></td><td><code>auto</code> (default) or <code>manual</code></td></tr>
+      <tr><td><code>saveDelay</code></td><td><code>save-delay</code></td><td>Wait after the last edit, in ms (default 800)</td></tr>
+      <tr><td><code>saveMethod</code></td><td><code>save-method</code></td><td><code>POST</code> (default), <code>PUT</code> or <code>PATCH</code></td></tr>
+      <tr><td><code>saveSend</code></td><td><code>save-send</code></td><td><code>both</code> (default), <code>data</code>, or <code>changes</code> for big sheets</td></tr>
+      <tr><td><code>saveHeaders</code></td><td><code>save-headers</code></td><td>Extra headers as JSON, e.g. a CSRF token</td></tr>
+      <tr><td><code>onSave</code></td><td></td><td>Your own function instead of a URL</td></tr>
+      <tr><td><code>persist</code></td><td><code>persist</code></td><td>Also keep the sheet in this browser under a name</td></tr>
+    </tbody>
+  </table>
+  <p>Events: <code>saved</code> and <code>save-error</code> in HTML and Vue, <code>onSaved</code> and <code>onSaveError</code> in React. If a save fails, the edits are kept and sent again with the next save.</p>
 
   <h2 id="vue">Vue</h2>
 <pre><code>npm install @nativesheet/vue</code></pre>
@@ -209,6 +270,7 @@ grid.on('change', (changes) =&gt; console.log(changes))</code></pre>
       <tr><td><code>sort(col, 'asc')</code></td><td>Sort; <code>'desc'</code> or <code>null</code> to clear</td></tr>
       <tr><td><code>search('text')</code></td><td>Show only matching rows</td></tr>
       <tr><td><code>undo()</code>, <code>redo()</code></td><td>Undo and redo edits</td></tr>
+      <tr><td><code>save()</code></td><td>Send pending edits now; resolves to <code>true</code> when saved</td></tr>
       <tr><td><code>evaluate('=SUM(A1:A9)')</code></td><td>Run a formula without a cell</td></tr>
       <tr><td><code>on('change', fn)</code></td><td>Listen to events; returns an unsubscribe function</td></tr>
     </tbody>
@@ -241,8 +303,28 @@ grid.use(negativeRed)</code></pre>
     box.innerHTML = '<p style="padding:24px;font:15px system-ui">The grid script did not load. Open <b>standalone.html</b> instead.</p>'
   } else {
     const money = { style: 'currency', currency: 'USD' }
+    const statusEl = document.getElementById('status')
+    const payloadEl = document.getElementById('payload')
+    const sample = () => [
+      ['Laptop', 'Hardware', 4, 1299, '=C1*D1', true, 'For the new hires'],
+      ['Monitor', 'Hardware', 6, 329, '=C2*D2', true, ''],
+      ['Design software', 'Software', 4, 54.99, '=C3*D3', false, 'Monthly seats'],
+      ['Cloud hosting', 'Services', 1, 240, '=C4*D4', false, ''],
+      ['Setup and training', 'Services', 1, 650, '=C5*D5', false, 'One day on site'],
+      ['', '', '', '', '', '', ''],
+      ['Subtotal', '', '=SUM(C1:C5)', '', '=SUM(E1:E5)', '', ''],
+      ['Tax 8%', '', '', '', '=ROUND(E7*0.08, 2)', '', ''],
+      ['Total', '', '', '', '=E7+E8', '', '=IF(E9>10000, "Needs approval", "Within budget")'],
+    ]
     const grid = NS.createSheet(box, {
       height: 'auto',
+      data: sample(),
+      persist: 'nativesheet-demo',
+      saveDelay: 600,
+      onSave: (body) => {
+        const preview = { data: body.data.slice(0, 2).concat(['...']), changes: body.changes }
+        payloadEl.textContent = JSON.stringify(preview, null, 2)
+      },
       minRows: 9,
       columns: [
         { title: 'Item', width: 170 },
@@ -252,17 +334,6 @@ grid.use(negativeRed)</code></pre>
         { title: 'Total', type: 'numeric', format: money, locale: 'en-US', readOnly: true },
         { title: 'Paid', type: 'checkbox', width: 70 },
         { title: 'Notes', width: 250 },
-      ],
-      data: [
-        ['Laptop', 'Hardware', 4, 1299, '=C1*D1', true, 'For the new hires'],
-        ['Monitor', 'Hardware', 6, 329, '=C2*D2', true, ''],
-        ['Design software', 'Software', 4, 54.99, '=C3*D3', false, 'Monthly seats'],
-        ['Cloud hosting', 'Services', 1, 240, '=C4*D4', false, ''],
-        ['Setup and training', 'Services', 1, 650, '=C5*D5', false, 'One day on site'],
-        ['', '', '', '', '', '', ''],
-        ['Subtotal', '', '=SUM(C1:C5)', '', '=SUM(E1:E5)', '', ''],
-        ['Tax 8%', '', '', '', '=ROUND(E7*0.08, 2)', '', ''],
-        ['Total', '', '', '', '=E7+E8', '', '=IF(E9>10000, "Needs approval", "Within budget")'],
       ],
     })
     const addr = document.getElementById('addr')
@@ -274,6 +345,17 @@ grid.use(negativeRed)</code></pre>
       const v = grid.getSourceValue(row, s.c)
       addr.textContent = NS.colName(s.c) + (row + 1)
       fx.value = v == null ? '' : String(v)
+    }
+    const time = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    grid.on('change', () => ((statusEl.textContent = 'Saving...'), statusEl.classList.remove('on')))
+    grid.on('saved', () => ((statusEl.textContent = 'Saved ' + time()), statusEl.classList.add('on')))
+    document.getElementById('reset').onclick = () => {
+      grid.clearPersisted()
+      grid.update({ data: sample() })
+      statusEl.textContent = 'Reset to sample'
+      payloadEl.textContent = 'Edit a cell to see the request body.'
+      grid.select(0, 0)
+      grid.focus()
     }
     grid.on('select', show)
     grid.on('change', show)

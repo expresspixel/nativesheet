@@ -230,12 +230,14 @@ export class NativeSheet {
     const objects = typeof this.columns[0]?.key === 'string'
     this.data.splice(at, 0, ...Array.from({ length: count }, () => (objects ? {} : [])))
     this._invalidate(true)
+    this.emit('rows', { type: 'insert', at, count })
     this.render()
   }
 
   removeRows(at, count = 1) {
     this.data.splice(at, count)
     this._invalidate(true)
+    this.emit('rows', { type: 'remove', at, count })
     this.sel = null
     this.render()
   }

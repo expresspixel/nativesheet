@@ -23,11 +23,14 @@ import { NativeSheet } from '@nativesheet/react'
 <template><NativeSheet :data="rows" :columns="columns" :height="400" @change="save" /></template>
 ```
 
+Saving is one attribute: `<native-sheet src="/sheet.json" save-url="/save.php">` sends `{ data, changes }`
+as JSON after each edit. Or `persist="name"` to keep it in the browser, or `onSave` in React/Vue.
+
 ## Packages
 
 | Package | |
 | --- | --- |
-| [`@nativesheet/core`](packages/core) | Grid engine and built-in plugins (formulas, history, clipboard, validation). Plain ES modules. |
+| [`@nativesheet/core`](packages/core) | Grid engine and built-in plugins (formulas, history, clipboard, validation, save). Plain ES modules. |
 | [`@nativesheet/element`](packages/element) | `<native-sheet>` Web Component and the CDN bundle. |
 | [`@nativesheet/react`](packages/react) | React component. |
 | [`@nativesheet/vue`](packages/vue) | Vue 3 component. |
@@ -45,7 +48,7 @@ packages/core/src/
   grid.js            the grid: data, rendering, selection, keyboard, editing, hooks
   types.js           cell types (text, numeric, checkbox, dropdown, date)
   style.js           default theme (CSS variables)
-  plugins/           formulas, history, clipboard, validation
+  plugins/           formulas, history, clipboard, validation, save
 packages/element/    <native-sheet> + Vite build for the CDN bundle
 packages/react/      React wrapper
 packages/vue/        Vue wrapper

@@ -97,6 +97,14 @@ Or skip the tag and mount into any element:
 | `change` | `{ changes: [{ row, col, old, value }], source }` |
 | `select` | `{ r1, c1, r2, c2 }` |
 
+## Saving
+
+Add `save-url` and edits are sent to your server as JSON automatically. See [Saving changes](./saving).
+
+```html
+<native-sheet src="/sheet.json" save-url="/save.php"></native-sheet>
+```
+
 ## Getting the data back
 
 The grid edits your data array in place, so `el.data` (or `el.grid.getData()`) is always current.

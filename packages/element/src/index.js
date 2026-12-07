@@ -21,7 +21,9 @@ const SKIP = new Set(['id', 'class', 'style', 'src', 'slot', 'title', 'hidden'])
  * Config sources, merged in order: inline JSON script, `src` URL (JSON), `options` attribute (JSON),
  * any other attribute (`row-headers="false"` -> rowHeaders: false), and the `data` / `columns` attributes.
  * Properties: el.grid (the NativeSheet instance), el.data, el.columns, el.options.
- * Events: 'ready', 'change' (detail: { changes, source }), 'select' (detail: range).
+ * Events: 'ready', 'change' (detail: { changes, source }), 'select' (detail: range),
+ * 'saved' (detail: { payload, response }), 'save-error' (detail: { error, payload }).
+ * Methods: el.save() sends pending edits (with save-url / onSave).
  */
 export class NativeSheetElement extends HTMLElement {
   static observedAttributes = ['data', 'columns', 'options', 'height', 'read-only']
@@ -61,6 +63,8 @@ export class NativeSheetElement extends HTMLElement {
     const grid = (this.grid = new NativeSheet(this, config))
     grid.on('change', (changes, source) => this.dispatchEvent(new CustomEvent('change', { detail: { changes, source } })))
     grid.on('select', (range) => this.dispatchEvent(new CustomEvent('select', { detail: range })))
+    grid.on('saved', (payload, response) => this.dispatchEvent(new CustomEvent('saved', { detail: { payload, response } })))
+    grid.on('saveError', (error, payload) => this.dispatchEvent(new CustomEvent('save-error', { detail: { error, payload } })))
     this.dispatchEvent(new CustomEvent('ready', { detail: grid }))
   }
 
@@ -83,6 +87,10 @@ export class NativeSheetElement extends HTMLElement {
   attributeChangedCallback(name, old, value) {
     if (!this.grid || old === value) return
     this.grid.update(name === 'options' ? parse(value) : { [camel(name)]: parse(value) })
+  }
+
+  save(force) {
+    return this.grid ? this.grid.save(force) : Promise.resolve(false)
   }
 
   get data() {
